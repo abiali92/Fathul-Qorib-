@@ -1,9 +1,9 @@
-const CACHE_NAME = 'fathul-qorib-pwa-v1';
+const CACHE_NAME = 'fathul-qorib-pwa-v4';
 const ASSETS = [
-  './',
-  './index.html',
-  './manifest.json',
-  './icon.svg'
+  '/Fathul-Qorib-/',
+  '/Fathul-Qorib-/index.html',
+  '/Fathul-Qorib-/manifest.json',
+  '/Fathul-Qorib-/icon.jpg'
 ];
 
 self.addEventListener('install', (event) => {
