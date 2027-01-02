@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.abiali92.twa",
+        "sha256_cert_fingerprints": ["47:05:7F:79:3F:46:EC:78:DE:C5:0D:45:79:B7:66:8E:8A:83:78:86:64:4F:04:BC:4B:20:56:E3:B9:F2:D1:79"]
+      }
+    }]
