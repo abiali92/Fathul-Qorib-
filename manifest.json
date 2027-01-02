@@ -1,0 +1,19 @@
+{
+  "name": "Latihan Baca Kitab Gundul — Fathul Qorib",
+  "short_name": "Fathul Qorib",
+  "description": "Aplikasi latihan baca kitab gundul, i'rab, dan tashrif Fathul Qorib (Muqaddimah & Kitab Thaharah).",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f6f3ec",
+  "theme_color": "#14532d",
+  "lang": "id",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
