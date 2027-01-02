@@ -3,6 +3,7 @@
   "short_name": "Fathul Qorib",
   "description": "Aplikasi latihan baca kitab gundul, i'rab, dan tashrif Fathul Qorib (Muqaddimah & Kitab Thaharah).",
   "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#f6f3ec",
@@ -10,10 +11,64 @@
   "lang": "id",
   "icons": [
     {
-      "src": "icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "src": "./icon.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "maskable"
     }
   ]
 }
+```[span_8](start_span)[span_8](end_span)
+
+### 2. `sw.js` (ganti seluruh isinya)
+```javascript
+const CACHE_NAME = 'fathul-qorib-pwa-v3';
+const ASSETS = [
+  './',
+  './index.html',
+  './manifest.json',
+  './icon.jpg'
+];
+
+self.addEventListener('install', (event) => {
+  event.waitUntil(
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS))
+  );
+  self.skipWaiting();
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches.keys().then((keys) =>
+      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
+    )
+  );
+  self.clients.claim();
+});
+
+self.addEventListener('fetch', (event) => {
+  event.respondWith(
+    caches.match(event.request).then((cached) => {
+      return cached || fetch(event.request).then((response) => {
+        if (response && response.status === 200 && event.request.method === 'GET') {
+          const clone = response.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+        }
+        return response;
+      }).catch(() => cached);
+    })
+  );
+});
+```[span_9](start_span)[span_9](end_span)
+
+### 3. `index.html` (cukup ubah 2 baris di `<head>`)
+Pastikan dua baris ikonnya mengarah ke `icon.jpg`[span_10](start_span)[span_10](end_span):
+```html
+  <link rel="icon" type="image/jpeg" href="icon.jpg" />
+  <link rel="apple-touch-icon" href="icon.jpg" />
