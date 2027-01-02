@@ -4,6 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Latihan Baca Kitab Gundul — Fathul Qorib</title>
+  <meta name="theme-color" content="#14532d" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Fathul Qorib" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="apple-touch-icon" href="icon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -505,9 +513,7 @@
           <h1 class="app-title">Latihan Kitab Gundul — Fathul Qorib</h1>
           <p class="app-subtitle">Muqaddimah &amp; Kitab Thaharah • Audit Kaidah Ketat • Matan &amp; Syarah</p>
         </div>
-        <span class="badge" id="scoreBadge">Skor Tebak: 0 / 0</span>
       </div>
-      <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
       <div class="controls-bar">
         <button class="btn btn-ghost-light" id="toggleHarakatBtn">👁️ Gundul</button>
         <button class="btn btn-ghost-light" id="toggleMenuBtn" aria-expanded="false">☰ Menu &amp; Pengaturan ▾</button>
@@ -927,8 +933,6 @@
       toggleMatanBtn: document.getElementById("toggleMatanBtn"),
       toggleTransBtn: document.getElementById("toggleTransBtn"),
       toggleQuizBtn: document.getElementById("toggleQuizBtn"),
-      scoreBadge: document.getElementById("scoreBadge"),
-      progressFill: document.getElementById("progressFill"),
       backdrop: document.getElementById("backdrop"),
       drawer: document.getElementById("drawer"),
       closeDrawerBtn: document.getElementById("closeDrawerBtn"),
@@ -951,17 +955,6 @@
       analysisContent: document.getElementById("analysisContent"),
       quizLockNotice: document.getElementById("quizLockNotice")
     };
-
-    function getTotalTokens() {
-      return DATA.reduce((sum, f) => sum + f.sentences.reduce((s2, st) => s2 + st.tokens.length, 0), 0);
-    }
-
-    function updateScore() {
-      const total = getTotalTokens();
-      const correct = Object.values(state.answered).filter(Boolean).length;
-      els.scoreBadge.textContent = `Skor Tebak: ${correct} / ${total}`;
-      els.progressFill.style.width = `${total ? Math.round((correct / total) * 100) : 0}%`;
-    }
 
     function renderTabs() {
       const activeFasl = DATA.find(f => f.faslId === state.faslId);
@@ -1089,7 +1082,6 @@
               els.dWord.textContent = tok.voweled;
               els.analysisContent.classList.remove("analysis-locked");
               els.quizLockNotice.style.display = "none";
-              updateScore();
               renderCards();
             } else {
               b.classList.add("wrong");
@@ -1154,11 +1146,10 @@
 
     const resetBtn = document.getElementById("resetProgressBtn");
     resetBtn.onclick = () => {
-      if (!confirm("Reset semua progres tebak i'rab di perangkat ini?")) return;
+      if (!confirm("Reset semua tanda koreksi benar/salah di perangkat ini?")) return;
       state.answered = {};
       state.selectedTokenId = null;
       localStorage.removeItem("fq_thaharah_v13_answered");
-      updateScore();
       renderCards();
     };
 
@@ -1187,7 +1178,12 @@
     els.toggleQuizBtn.classList.add("active");
     renderTabs();
     renderCards();
-    updateScore();
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
   </script>
 </body>
 </html>
